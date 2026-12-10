@@ -1,0 +1,29 @@
+{
+  "name": "aqua-blob-horror",
+  "version": "1.0.0",
+  "description": "Aqua Blob Horror: multiplayer kid-safe asymmetrical horror game",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "loadtest": "node tools/loadtest.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

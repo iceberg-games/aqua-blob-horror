@@ -1,0 +1,13 @@
+node_modules/
+# raw source assets (Blender files, exported intermediates)
+assets-src/
+*.blend
+*.blend1
+# preview build + captured stills / test output
+dist-preview/
+stills/
+test-logs/
+# videos (demo + preview clips)
+*.mp4
+*.log
+.env

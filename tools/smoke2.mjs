@@ -1,0 +1,41 @@
+// Quick release smoke test: 2 players on the public server (needs a server running the dist-local build).
+// 1) a real browser loads the game page, shows the menu and the select screens (icons, no page errors)
+// 2) two clients join, a round starts with 1 killer + 1 survivor, the killer hits the survivor (goo 'hit' event)
+import { chromium } from 'playwright';
+import { Bot, sleep, waitFor } from './bot.mjs';
+const BASE = process.argv[2] || 'http://localhost:8797/';
+const WS = BASE.replace(/^http/, 'ws') + 'ws';
+let ok = true; const check = (n, c, i = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n + (i ? '  [' + i + ']' : '')); ok = ok && !!c; };
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const errs = []; page.on('pageerror', e => errs.push(e.message));
+await page.goto(BASE);
+await page.waitForSelector('#menu.show', { timeout: 240000 });
+check('game page loads to the menu', true);
+await page.click('#btnKillerSel'); await sleep(500);
+const killers = await page.$$eval('#selCards .card', els => els.map(e => e.textContent.trim()));
+await page.screenshot({ path: 'stills/smoke_killer_select.png' });
+await page.click('[data-back]:visible').catch(() => page.evaluate(() => document.querySelector('#select [data-back]').click()));
+await page.click('#btnSurvSel'); await sleep(500);
+const survs = await page.$$eval('#selCards .card', els => els.map(e => e.textContent.trim()));
+const icons = await page.$$eval('#selAbs img', els => els.map(e => e.naturalWidth));
+await page.screenshot({ path: 'stills/smoke_survivor_select.png' });
+check('killer select', killers.length === 2, killers.join(' | '));
+check('survivor select', survs.length === 3, survs.join(' | '));
+check('ability icons load', icons.length > 0 && icons.every(w => w === 256), icons.join(','));
+const html = await page.content();
+check('no emojis on the page', !/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html));
+check('no page errors', errs.length === 0, errs.join(' / '));
+await browser.close();
+const A = new Bot(WS, 'SmokeAmy', { mode: 'public', killer: 'alien', survivor: 'shelly' }); await A.connect();
+const B = new Bot(WS, 'SmokeBen', { mode: 'public', killer: 'alien', survivor: 'blueblob' }); await B.connect();
+check('2 players joined the public server', A.code === B.code, A.code);
+await waitFor(() => A.role !== 'lobby' && B.role !== 'lobby', 60000);
+const K = A.role === 'killer' ? A : B, S = K === A ? B : A;
+check('round started: 1 killer + 1 survivor', K.role === 'killer' && S.role === 'survivor');
+await waitFor(() => K.snap && S.snap && K.snap.ph === 'round', 10000);
+await K.walkTo([S.pos[0] + 2, S.pos[1], S.pos[2]], 26, 0.3, 30000); await sleep(400);
+K.send({ t: 'act', a: 'attack', dir: K.dirTo(S.pos) }); await sleep(500);
+check('killer hit lands (goo hit event)', K.has('hit', e => e.id === S.id), 'survivor h=' + S.snap.me.h);
+A.close(); B.close();
+console.log(ok ? 'SMOKE TEST PASSED' : 'SMOKE TEST FAILED'); process.exit(ok ? 0 : 1);

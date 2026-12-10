@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3fb8f0">
+<title>Aqua Blob Horror</title>
+  <script type="module" crossorigin src="./assets/main-DjS0dTUE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/effects-Dy1mSM5N.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-Drny_a9I.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="bubbles" aria-hidden="true"></div>
+
+<!-- loading -->
+<div id="loading" class="screen show">
+  <div class="logo"><span class="game-title">Aqua Blob Horror</span></div>
+  <div class="bar glass"><div id="loadfill"></div></div>
+  <div class="hint">Loading the mansion…</div>
+</div>
+
+<!-- main menu -->
+<div id="menu" class="screen">
+  <div class="logo"><span class="game-title">Aqua Blob Horror</span><div class="sub">a bubbly spooky game</div></div>
+  <div class="namebox glass">
+    <label for="name">Name</label>
+    <input id="name" maxlength="12" autocomplete="off" spellcheck="false">
+    <button id="dice" class="pill small" title="Random name" aria-label="Random name"><img class="icon" src="./assets/icons/random.png" alt="" draggable="false" onerror="this.onerror=null;this.src='./assets/icons/_placeholder.png'"></button>
+  </div>
+  <div id="nameerr" class="err"></div>
+  <div class="menubtns">
+    <button id="btnPlay" class="pill big aqua">PLAY</button>
+    <button id="btnPrivate" class="pill green">PRIVATE SERVER</button>
+    <div class="row">
+      <button id="btnKillerSel" class="pill red">KILLER SELECT</button>
+      <button id="btnSurvSel" class="pill blue">SURVIVOR SELECT</button>
+    </div>
+  </div>
+  <div class="picked glass" id="picked"></div>
+  <div class="foot">Killers are picked each round by <b>Malice</b>. Play rounds to build it up!</div>
+</div>
+
+<!-- private servers -->
+<div id="private" class="screen">
+  <div class="panel glass">
+    <h2>Private Server</h2>
+    <button id="btnCreate" class="pill big green">CREATE</button>
+    <div class="or">or join with a code</div>
+    <div class="row"><input id="code" class="codein" maxlength="6" placeholder="CODE" autocomplete="off"><button id="btnJoin" class="pill aqua">JOIN</button></div>
+    <div id="privErr" class="err"></div>
+    <button class="pill small back" data-back>Back</button>
+  </div>
+</div>
+
+<!-- character select -->
+<div id="select" class="screen">
+  <h2 id="selTitle" class="seltitle">Killer Select</h2>
+  <div id="selCards" class="cards"></div>
+  <div class="selinfo glass"><div id="selName"></div><div id="selDesc"></div><div id="selAbs"></div></div>
+  <button class="pill small back" data-back>Back</button>
+</div>
+
+<!-- connecting -->
+<div id="connecting" class="screen"><div class="panel glass"><h2 id="connMsg">Joining server…</h2><div class="spinner"></div><button class="pill small back" id="btnCancel">Cancel</button></div></div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div id="phase" class="glass pillbox"></div>
+    <div id="pumps" class="glass pillbox"></div>
+  </div>
+  <div id="server" class="glass pillbox"></div>
+  <div id="roster" class="glass"></div>
+  <div id="feed"></div>
+  <div id="banner"></div>
+  <div id="prompt" class="glass"><div id="promptText"></div><div class="pbar"><div id="pfill"></div></div></div>
+  <div id="stamina"><div id="stamfill"></div></div>
+  <div id="diveTint"></div>
+  <div id="abilities"></div>
+  <div id="crosshair">+</div>
+  <div id="vignette"></div>
+  <div id="blind"></div>
+  <div id="hint" class="glass"></div>
+  <button id="btnLeave" class="pill small">Leave</button>
+  <div id="results" class="glass"></div>
+</div>
+
+<!-- touch controls -->
+<div id="touch" class="hidden">
+  <div id="touchArea"></div>
+  <div id="joy"><div id="knob"></div></div>
+  <button id="tAttack" class="tbtn red">HIT</button>
+  <button id="tA1" class="tbtn aqua">A1</button>
+  <button id="tA2" class="tbtn blue">A2</button>
+  <button id="tInteract" class="tbtn green">E</button>
+  <button id="tSprint" class="tbtn white">RUN</button>
+  <button id="tJump" class="tbtn white">Jump</button>
+</div>
+<div id="rotate"><div class="glass panel">Turn your phone sideways</div></div>
+</body>
+</html>
